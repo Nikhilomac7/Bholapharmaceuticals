@@ -1,0 +1,2440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaTrade - Pharmaceutical Ingredients Supplier</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Merriweather:wght@700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --accent: #00c853;
+            --accent-2: #00a344;
+            --muted: #bfe9ff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --card-ease: cubic-bezier(.2, .9, .26, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #001f3f 0%, #001726 100%);
+            /* navy gradient background */
+            color: #e6eef6;
+            /* light text for contrast */
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+        }
+
+        /* smooth scrolling and subtle text rendering */
+        html {
+            scroll-behavior: smooth
+        }
+
+        /* Entrance animations */
+        .animate-ready .hero-inner,
+        .animate-ready .section-title,
+        .animate-ready .welcome-inner {
+            animation: fadeUp .56s var(--card-ease) both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* cards staggered entrance */
+        .products .card {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        .animate-ready .products .card {
+            animation: cardIn .52s var(--card-ease) both
+        }
+
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(.995)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1)
+            }
+        }
+
+        .products .card:nth-child(1) {
+            animation-delay: .08s
+        }
+
+        .products .card:nth-child(2) {
+            animation-delay: .12s
+        }
+
+        .products .card:nth-child(3) {
+            animation-delay: .16s
+        }
+
+        .products .card:nth-child(4) {
+            animation-delay: .20s
+        }
+
+        .products .card:nth-child(5) {
+            animation-delay: .24s
+        }
+
+        .products .card:nth-child(6) {
+            animation-delay: .28s
+        }
+
+        .products .card:nth-child(7) {
+            animation-delay: .32s
+        }
+
+        .products .card:nth-child(8) {
+            animation-delay: .36s
+        }
+
+        .products .card:nth-child(9) {
+            animation-delay: .40s
+        }
+
+        .products .card:nth-child(10) {
+            animation-delay: .44s
+        }
+
+        .products .card:nth-child(11) {
+            animation-delay: .48s
+        }
+
+        .products .card:nth-child(12) {
+            animation-delay: .52s
+        }
+
+        /* gentle hover lift + inner highlight */
+        .card {
+            transition: transform .32s var(--card-ease), box-shadow .32s var(--card-ease), border-color .28s
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 22px 60px rgba(2, 200, 83, 0.06)
+        }
+
+        /* buttons and links */
+        .btn,
+        .read-more-btn,
+        .overlay-close {
+            transition: all .22s var(--card-ease)
+        }
+
+        .site-nav a {
+            transition: background .18s, color .18s
+        }
+
+        /* focus-visible for accessibility */
+        .btn:focus,
+        .read-more-btn:focus,
+        .overlay-close:focus,
+        .site-nav a:focus {
+            outline: 2px solid rgba(0, 200, 83, 0.12);
+            outline-offset: 3px
+        }
+
+        /* Header / Navigation */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, rgba(0, 16, 32, 0.85), rgba(0, 16, 32, 0.75));
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .site-header .header-inner {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 12px 0;
+        }
+
+        .logo {
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            color: #ffffff;
+            font-size: 1.05rem;
+        }
+
+        /* Stylish stacked brand with a small Shiva card */
+        .logo-inner {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .logo-shiva {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            object-fit: cover;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transform: translateY(-1px);
+            transition: transform .18s, box-shadow .18s
+        }
+
+        .logo-inner:hover .logo-shiva {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 26px rgba(0, 200, 83, 0.06)
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            line-height: 1
+        }
+
+        .brand-top {
+            font-family: 'Merriweather', Georgia, serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #ffffff;
+            text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4)
+        }
+
+        .brand-bottom {
+            font-weight: 600;
+            font-size: 0.82rem;
+            color: #bfe9ff;
+            letter-spacing: 0.4px;
+            margin-top: 2px
+        }
+
+        .site-nav {
+            margin-left: 18px;
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .site-nav a {
+            color: rgba(191, 233, 255, 0.95);
+            text-decoration: none;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .site-nav a:hover {
+            background: rgba(191, 233, 255, 0.02);
+        }
+
+        .header-cta {
+            margin-left: auto
+        }
+
+        /* ensure content not hidden behind fixed header */
+        body {
+            padding-top: 64px
+        }
+
+        @media(max-width:720px) {
+            .hero-inner {
+                grid-template-columns: 1fr
+            }
+
+            .site-nav {
+                display: none
+            }
+
+            .header-cta {
+                margin-left: auto
+            }
+        }
+
+        /* Watermark graphic (lab test tubes / chemicals) */
+        body::before {
+            content: '';
+            position: fixed;
+            right: 6%;
+            bottom: 6%;
+            width: 420px;
+            height: 420px;
+            background-image: url('https://images.unsplash.com/photo-1581091095393-7c6a29d6f2f8?auto=format&fit=crop&w=800&q=60');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.06;
+            pointer-events: none;
+            z-index: 0;
+            filter: grayscale(30%);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 24, 48, 0.6), rgba(0, 24, 48, 0.6));
+            color: white;
+            padding: 90px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('assets/pharma%20background%20site%20photo.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.14;
+            z-index: 0;
+            pointer-events: none;
+            filter: brightness(0.7) saturate(0.9);
+        }
+
+        /* Welcome card background (Pinterest image) */
+        .welcome-card {
+            background-image: url('assets/Screenshot%202026-06-21%20233600.png');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            min-height: 220px;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* Make welcome card text and heading more white and bold */
+        .welcome-card .section-title {
+            color: #ffffff;
+            font-weight: 800;
+        }
+
+        .welcome-card p,
+        .welcome-card ul li {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr 440px;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .hero-content {
+            z-index: 1
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 320px;
+            border-radius: 12px;
+            background-image: url('https://img.freepik.com/free-photo/pills-dark-environment_23-2151438395.jpg?semt=ais_hybrid&w=740&q=80');
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 18px 40px rgba(2, 6, 23, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .hero-ctas {
+            margin-top: 18px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #bfe9ff;
+            border: 1px solid rgba(191, 233, 255, 0.12)
+        }
+
+        .btn-outline:hover {
+            background: rgba(191, 233, 255, 0.03)
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 28px;
+            background: #00c853;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #00a344;
+        }
+
+        /* Section */
+        section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #0050a0;
+            font-size: 2rem;
+        }
+
+        /* Products */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            /* use auto rows so an expanded card only grows its own row
+       and doesn't force other cards in the same grid row to grow */
+            grid-auto-rows: auto;
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            padding: 22px 20px 22px 26px;
+            /* extra left padding for gold strip */
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6);
+            transition: transform 0.28s ease, box-shadow 0.28s ease;
+            color: #e6eef6;
+            /* stronger golden border to match feature shine */
+            border: 1px solid rgba(255, 215, 0, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Give cards a uniform starting height without linking row heights
+   so a single expanded card can grow independently. Adjust as needed. */
+        .card {
+            min-height: 320px
+        }
+
+        /* Make cards behave as vertical flex containers so content stretches to equal height rows */
+        .card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Controlled list area inside cards */
+        .card-list {
+            flex: 1 1 auto;
+            overflow: hidden;
+            transition: max-height .28s ease;
+        }
+
+        .card-list.collapsed {
+            max-height: 160px
+        }
+
+        .card-list.expanded {
+            max-height: 2000px
+        }
+
+        .read-more-btn {
+            background: transparent;
+            color: #bfe9ff;
+            border: 1px solid rgba(191, 233, 255, 0.08);
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        /* Footer area inside each card that pins actions to bottom-left */
+        .card-footer {
+            position: absolute;
+            left: 20px;
+            /* match card padding */
+            bottom: 20px;
+            /* match card padding */
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* Blur state applied to products container when overlay open */
+        .products.blurred {
+            filter: blur(6px);
+            pointer-events: none;
+            user-select: none
+        }
+
+        /* Fullscreen overlay for expanded card view */
+        .card-overlay {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 2200;
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .28s ease;
+        }
+
+        .card-overlay.open {
+            opacity: 1;
+            pointer-events: auto
+        }
+
+        .overlay-card {
+            width: 92%;
+            max-width: 1000px;
+            max-height: 92vh;
+            overflow: auto;
+            background: linear-gradient(180deg, rgba(8, 12, 24, 0.98), rgba(6, 10, 18, 0.98));
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            transform: translateY(18px) scale(.98);
+            transition: transform .32s cubic-bezier(.2, .9, .26, 1), box-shadow .32s;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .card-overlay.open .overlay-card {
+            transform: translateY(0) scale(1)
+        }
+
+        .overlay-close {
+            position: sticky;
+            top: 8px;
+            margin-left: auto;
+            display: inline-block;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.95), rgba(255, 193, 7, 0.9));
+            border-top-left-radius: 6px;
+        }
+
+        /* vertical gold strip on product cards */
+        .card::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 14px;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(255, 230, 120, 0.98), rgba(255, 200, 50, 0.95));
+            border-top-left-radius: 10px;
+            border-bottom-left-radius: 10px;
+            box-shadow: 2px 0 20px rgba(255, 200, 50, 0.16);
+            transition: box-shadow .28s ease, transform .28s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.01);
+            box-shadow: 0 48px 120px rgba(255, 193, 7, 0.20), 0 18px 40px rgba(2, 6, 23, 0.48);
+            border-color: rgba(255, 215, 0, 0.22);
+        }
+
+        .card:hover::after {
+            box-shadow: 4px 0 48px rgba(255, 200, 50, 0.22), 0 0 60px rgba(255, 215, 0, 0.08);
+            transform: scaleX(1.03);
+        }
+
+        .card h3 {
+            color: #ffffff;
+            margin-bottom: 12px;
+            font-size: 1.15rem;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card ul li {
+            padding: 5px 0;
+        }
+
+        /* Industries */
+        .industries {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .industry-box {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            padding: 18px 18px 18px 26px;
+            /* extra left padding for the strip */
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 6px 14px rgba(2, 6, 23, 0.6);
+            color: #e6eef6;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            position: relative;
+            overflow: hidden;
+            transition: transform .32s cubic-bezier(.2, .9, .26, 1), box-shadow .32s, border-color .28s;
+        }
+
+        .industry-box::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 10px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent), var(--accent-2));
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+            box-shadow: 2px 0 12px rgba(0, 200, 83, 0.08);
+        }
+
+        .industry-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 200, 83, 0.06);
+            border-color: rgba(0, 200, 83, 0.12);
+        }
+
+        /* Why Choose Us */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .feature {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6);
+            color: #e6eef6;
+            /* stronger golden border to match brand vibe */
+            border: 1px solid rgba(255, 215, 0, 0.16);
+            background-clip: padding-box;
+            /* faint golden sheen */
+            background-image: linear-gradient(180deg, rgba(255, 215, 0, 0.012), rgba(255, 255, 255, 0.006));
+        }
+
+        .feature h3 {
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .feature:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 26px 80px rgba(255, 215, 0, 0.12), 0 12px 30px rgba(0, 0, 0, 0.18);
+            border-color: rgba(255, 215, 0, 0.32);
+            /* subtle glow using pseudo-element effect */
+        }
+        }
+
+        /* Company section (intro + follow-us) */
+        .company-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .company-card {
+            padding: 18px;
+            border-radius: 10px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 8px 20px rgba(2, 6, 23, 0.5);
+            color: #e6eef6
+        }
+
+        .company-logo {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .company-logo img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.06)
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 10px
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            color: #fff;
+            text-decoration: none
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45)
+        }
+
+        /* Contact */
+        .contact {
+            /* same overlay as hero section */
+            background: linear-gradient(rgba(0, 24, 48, 0.6), rgba(0, 24, 48, 0.6)), url('assets/phramabacklast.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            position: relative;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 460px;
+            /* make card wider to align */
+            gap: 24px;
+            align-items: stretch;
+            /* stretch both columns to same height */
+        }
+
+        .contact-info {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact .contact-info {
+            background: #0a2342;
+            /* navy blue - matching form inputs */
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .contact-info h3 {
+            color: #ffffff;
+            margin-bottom: 8px
+        }
+
+        .contact-info a {
+            color: #bfe9ff;
+            text-decoration: none
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline
+        }
+
+
+        /* About + Map */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: stretch;
+            /* make both columns match height */
+        }
+
+        .about-card {
+            padding: 22px;
+        }
+
+        .welcome-inner {
+            display: grid;
+            grid-template-columns: 1fr 260px;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .shiva-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            padding: 10px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            box-shadow: 0 8px 18px rgba(2, 6, 23, 0.5);
+        }
+
+        .shiva-card img {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .map-container {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+            height: 100%;
+            /* occupy full height of grid cell */
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            /* match container height */
+            min-height: 360px;
+            /* ensure a sensible minimum */
+            border: 0;
+            display: block;
+        }
+
+        @media(max-width:900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .map-container {
+                height: auto
+            }
+
+            .map-container iframe {
+                height: 320px
+            }
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            border: none;
+            border-radius: 6px;
+            background: #0a2342;
+            /* navy blue */
+            color: #e6eef6;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 12px;
+            background: #00c853;
+            color: #00110a;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 6px;
+            box-shadow: 0 6px 20px rgba(0, 200, 83, 0.08);
+        }
+
+        .contact-form button:hover {
+            background: #00a344;
+        }
+
+        /* Footer */
+        footer {
+            background: transparent;
+            color: #cfe8ff;
+            text-align: center;
+            padding: 28px 20px;
+        }
+
+        /* Accent for section headings */
+        .section-title {
+            color: #bfe9ff;
+            text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        /* Button polish */
+        .btn {
+            box-shadow: 0 8px 20px rgba(0, 200, 83, 0.08);
+        }
+
+        /* Responsive */
+        @media(max-width:768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Moving Marquee Strip */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            width: 100%;
+            background: rgba(10, 35, 66, 0.45);
+            /* deep glassmorphic navy matching site inputs */
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-top: 1.5px solid rgba(255, 215, 0, 0.22);
+            /* light golden thin border, slightly thicker */
+            border-bottom: 1.5px solid rgba(255, 215, 0, 0.22);
+            /* light golden thin border, slightly thicker */
+            padding: 16px 0;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+
+        .marquee-content {
+            display: inline-flex;
+            white-space: nowrap;
+            animation: marquee-scroll 30s linear infinite;
+            align-items: center;
+        }
+
+        .marquee-content span {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #e6eef6;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .marquee-content .sep {
+            color: var(--accent);
+            /* green theme accent */
+            margin: 0 24px;
+            font-size: 0.8rem;
+            text-shadow: 0 0 8px rgba(0, 200, 83, 0.4);
+            display: inline-block;
+        }
+
+        @keyframes marquee-scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .marquee-container:hover .marquee-content {
+            animation-play-state: paused;
+        }
+
+        .marquee-container:hover {
+            border-top-color: rgba(255, 215, 0, 0.35);
+            border-bottom-color: rgba(255, 215, 0, 0.35);
+            box-shadow: 0 0 35px rgba(255, 215, 0, 0.16), inset 0 0 20px rgba(255, 215, 0, 0.06);
+        }
+
+        /* Lake Colours section inside Colours card */
+        .lake-colours-section {
+            display: none;
+            margin-top: 20px;
+            padding: 16px;
+            border: 1px dashed rgba(255, 215, 0, 0.35);
+            /* small golden dashed border */
+            border-radius: 8px;
+            background: rgba(255, 215, 0, 0.03);
+        }
+
+        .lake-colours-section h4 {
+            color: #ffd700;
+            margin-bottom: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .lake-colours-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .lake-colours-section ul li {
+            padding: 4px 0;
+            font-size: 0.92rem;
+            color: #e6eef6;
+        }
+
+        /* Show in overlay card when expanded */
+        .overlay-card .lake-colours-section {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">
+                <div class="logo-inner" aria-hidden="false">
+                    <img class="logo-shiva"
+                        src="https://rukminim2.flixcart.com/image/80/80/ked56kw0-0/poster/l/v/3/medium-god020-lord-shiva-family-wall-poster-lord-shivaji-hd-original-imafv29auterbtpj.jpeg?q=90"
+                        alt="Shiva" />
+                    <div class="brand" aria-label="Bhola Pharmaceuticals">
+                        <span class="brand-top">Bhola</span>
+                        <span class="brand-bottom">Pharmaceuticals</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="site-nav" aria-label="Main Navigation">
+                <a href="#welcome">Welcome</a>
+                <a href="#products">Products</a>
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact Us</a>
+                <a href="#location">Location</a>
+                <a href="#company">Follow Us</a>
+            </nav>
+            <a href="#contact" class="btn header-cta">Request Quote</a>
+        </div>
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-inner">
+                <div class="hero-content">
+                    <h1 style="font-family:Merriweather, Georgia, serif; font-size:2.6rem;">Pharmaceutical Ingredients &
+                        Excipients Supplier</h1>
+                    <p>
+                        Reliable global sourcing partner for pharmaceutical excipients,
+                        APIs, nutraceutical ingredients, herbal extracts and specialty chemicals.
+                    </p>
+                    <div class="hero-ctas">
+                        <a href="#contact" class="btn">Request a Quote</a>
+                        <a href="#contact" class="btn btn-outline">Request a Demo</a>
+                    </div>
+                </div>
+
+                <div class="hero-image" aria-hidden="true"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT CATEGORIES MARQUEE STRIP -->
+    <div class="marquee-container" aria-label="Product Categories Moving Strip">
+        <div class="marquee-content">
+            <span>Solvents</span><span class="sep">◆</span>
+            <span>Excipients</span><span class="sep">◆</span>
+            <span>APIs</span><span class="sep">◆</span>
+            <span>Herbal Extracts</span><span class="sep">◆</span>
+            <span>Vitamins</span><span class="sep">◆</span>
+            <span>Amino Acids</span><span class="sep">◆</span>
+            <span>Nutraceuticals</span><span class="sep">◆</span>
+            <span>Food Additives</span><span class="sep">◆</span>
+            <span>USP Grade</span><span class="sep">◆</span>
+            <span>IP Grade</span><span class="sep">◆</span>
+            <span>Custom Packaging</span><span class="sep">◆</span>
+            <span>Pan-India Delivery</span><span class="sep">◆</span>
+
+            <!-- Duplicated list for seamless scrolling loop -->
+            <span>Solvents</span><span class="sep">◆</span>
+            <span>Excipients</span><span class="sep">◆</span>
+            <span>APIs</span><span class="sep">◆</span>
+            <span>Herbal Extracts</span><span class="sep">◆</span>
+            <span>Vitamins</span><span class="sep">◆</span>
+            <span>Amino Acids</span><span class="sep">◆</span>
+            <span>Nutraceuticals</span><span class="sep">◆</span>
+            <span>Food Additives</span><span class="sep">◆</span>
+            <span>USP Grade</span><span class="sep">◆</span>
+            <span>IP Grade</span><span class="sep">◆</span>
+            <span>Custom Packaging</span><span class="sep">◆</span>
+            <span>Pan-India Delivery</span><span class="sep">◆</span>
+        </div>
+    </div>
+
+    <!-- WELCOME -->
+    <section id="welcome">
+        <div class="container">
+            <div class="card welcome-card"
+                style="padding:18px; background-image: url('assets/Screenshot%202026-06-21%20233600.png'); background-position:center; background-size:cover; background-repeat:no-repeat;">
+                <div class="welcome-inner">
+                    <div>
+                        <h2 class="section-title" style="margin-bottom:8px;">Welcome to Bhola Pharmaceuticals</h2>
+                        <p style="color:#dff6ff;max-width:900px;line-height:1.7;font-size:1.05rem;margin-top:6px;">
+                            For over 27 years, Bhola Pharmaceuticals has been a trusted partner to manufacturers,
+                            nutraceutical brands and healthcare providers across India and overseas. We specialize in
+                            sourcing and supplying high-quality ingredients, excipients and specialty chemicals for
+                            pharmaceutical, nutraceutical and agricultural applications,
+                            with a focus on regulatory compliance, consistent quality and dependable deliveries.
+                        </p>
+
+                        <p style="color:#dff6ff;max-width:900px;line-height:1.7;font-size:1.02rem;margin-top:10px;">
+                            Our capabilities include:
+                        </p>
+
+                        <ul style="color:#dff6ff;max-width:900px;line-height:1.6;font-size:1.02rem;margin-top:6px;">
+                            <li><strong>Quality & Compliance:</strong> GMP and ISO-aligned sourcing with complete
+                                documentation (COA, MSDS, TDS).</li>
+                            <li><strong>Analytical Support:</strong> On demand outsource QC and access to accredited
+                                labs for HPLC, GC and other assays.</li>
+                            <li><strong>Supply Chain:</strong> Flexible order quantities, reliable export logistics and
+                                secure warehousing.</li>
+                            <li><strong>Packaging & Custom Solutions:</strong> Bottles, caps, drums, private-label and
+                                custom packaging options.</li>
+                            <li><strong>Technical Service:</strong> Dedicated account managers and rapid
+                                technical/regulatory response.</li>
+                        </ul>
+
+                        <p style="color:#dff6ff;max-width:900px;line-height:1.7;font-size:1.02rem;margin-top:10px;">
+                            We are committed to sustainable sourcing, transparent pricing and building long-term
+                            relationships with our customers.
+                            For enquiries, call <a href="tel:9464540400"
+                                style="color:#bfe9ff;text-decoration:underline;">9464540400</a>
+                            or <a href="mailto:Bholapharmaceuticals@gmail.com"
+                                style="color:#bfe9ff;text-decoration:underline;">email us</a>.
+                        </p>
+
+                        <p style="margin-top:10px;"><a href="#contact" class="btn"
+                                style="padding:10px 18px;font-size:0.95rem;">Request a Quote</a></p>
+                    </div>
+
+                    <div class="shiva-card" aria-hidden="true">
+                        <!-- Shiva image provided by user -->
+                        <img src="https://rukminim2.flixcart.com/image/480/640/ked56kw0-0/poster/l/v/3/medium-god020-lord-shiva-family-wall-poster-lord-shivaji-hd-original-imafv29auterbtpj.jpeg?q=90"
+                            alt="Lord Shiva" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title">Our Product Portfolio</h2>
+
+            <div class="products">
+
+                <div class="card">
+                    <h3>Pharmaceutical Excipients</h3>
+                    <ul>
+
+                        <li>Dicalcium Phosphate (DCP) — grades: IP, BP, USP</li>
+                        <li>Tricalcium Phosphate (TCP) — grades: IP, BP, USP</li>
+                        <li>Microcrystalline Cellulose (MCC)</li>
+                        <li>MCCP — grades: IP, BP, USP</li>
+                        <li>Starch — grades: IP, BP, USP</li>
+                        <li>Starch 1500</li>
+                        <li>Pre-gelatinized Starch</li>
+                        <li>Pregelatinized Starch 1500</li>
+                        <li>Starch 1500</li>
+                        <li>calcium carbonate</li>
+                        <li>calcium citrate</li>
+                        <li>calcium lactate</li>
+                        <li>calcium gluconate</li>
+                        <li>calcium phosphate</li>
+                        <li>calcium chloride</li>
+                        <li>sodium citrate</li>
+                        <li>sodium bicarbonate</li>
+                        <li>sodium CMC ALL GRADES</li>
+                        <li>cross linked sodium CMC</li>
+                        <li>fumed silica (aerosil)</li>
+                        <li>colloidal silicon dioxide</li>
+                        <li>sodium starch glycolate</li>
+                        <li> PVP K- 30,90</li>
+                        <li>polyethylene glycol</li>
+                        <li>polyvinyl alcohol</li>
+                        <li>PEG ALL GRADES</li>
+                        <li>HPMC ALL GRADES</li>
+                        <li>Lactose Monohydrate</li>
+                        <li>Crospovidone</li>
+                        <li>Magnesium Stearate</li>
+                        <li>Aspartame</li>
+                        <li>Dextrose Monohydrate</li>
+                        <li>Dextrose Anhydrous</li>
+                        <li>Dextrin</li>
+                        <li>Croscarmellose Sodium</li>
+                        <li>Gelatin</li>
+                        <li>Povidone (PVP)</li>
+                        <li>Stearic Acid</li>
+                        <li>Talc</li>
+                        <li>Titanium Dioxide</li>
+                        <li>Water for Injection</li>
+                        <li>Zinc Chloride</li>
+                        <li>Zinc Sulphate</li>
+                        <li>Sodium Lauryl Sulfate</li>
+                        <li>Sodium Nitrate</li>
+                        <li>Magnesium stearate</li>
+                        <li>Sodium Sulphate</li>
+                        <li>Sodium Thiosulphate</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>APIs and Granules</h3>
+                    <ul>
+                        <li>Paracetamol</li>
+                        <li>Metformin HCl</li>
+                        <li>Albendazole</li>
+                        <li>Amoxicillin</li>
+                        <li>Vitamin APIs</li>
+                        <li>Methyl salicylate</li>
+                        <li>Aceclofenac SR Granules</li>
+                            <li>Acetaminophen DC Granules</li>
+                            <li>Albendazole DC Granules</li>
+                            <li>Ascorbic Acid DC Granules</li>
+                            <li>Aspirin EC Granules</li>
+                            <li>Atorvastatin DC Granules</li>
+                            <li>Azithromycin Taste Mask Granules</li>
+                            <li>Celecoxib Premix</li>
+                            <li>Ciprofloxacin SR Granules</li>
+                        <li>Ciprofloxacin Taste Mask Granules</li>
+                        <li>Clarithromycin Taste Mask Granules</li>
+                        <li>Clopidogrel DC Granules</li>
+                        <li>Doxofylline MR Granules</li>
+                        <li>Enalapril Maleate DC Granules</li>
+                        <li>Famotidine DC Granules</li>
+                        <li>Fluconazole DC Granules</li>
+                        <li>Fluvastatin Premix</li>
+                        <li>Folic Acid DC Granules</li>
+                        <li>Guaifenesin DC Granules</li>
+                        <li>Hydrochlorothiazide DC Granules</li>
+                        <li>Ibuprofen DC Granules</li>
+                        <li>Levetiracetam DC Granules</li>
+                        <li>Losartan Potassium DC Granules</li>
+                        <li>Metamizole Sodium DC Granules</li>
+                        <li>Metformin HCl &amp; Glimepiride DC Granules</li>
+                        <li>Metformin HCl DC Granules</li>
+                        <li>Metformin HCl SR Granules</li>
+                        <li>Naproxen DC Granules</li>
+                        <li>Olmesartan DC Granules</li>
+                        <li>Paracetamol &amp; Caffeine DC Granules</li>
+                        <li>Sildenafil Citrate DC Granules</li>
+                        <li>Simvastatin DC Granules</li>
+                        <li>Sulfamethoxazole &amp; Trimethoprim DC Granules</li>
+                        <li>Telmisartan DC Granules</li>
+                        <li>Valsartan &amp; Hydrochlorothiazide DC Granules</li>
+                        <li>Valsartan DC Granules</li>
+
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Nutraceutical Ingredients</h3>
+                    <ul>
+                        <li>Vitamins</li>
+                        <li>Vitamin A , AD3</li>
+                        <li>Minerals</li>
+                        <li>Amino Acids</li>
+                        <li>Protein Ingredients</li>
+                        <li>Plant Nutrients</li>
+                        <li>Vitamins B1,B2,B6,B12</li>
+                        <li>calcium carbonate</li>
+                        <li>calcium citrate</li>
+                        <li>calcium lactate</li>
+                        <li>calcium gluconate</li>
+                        <li>calcium phosphate</li>
+                        <li>calcium chloride</li>
+                        <li>sodium citrate</li>
+                        <li>sodium bicarbonate</li>
+                        <li>sodium CMC ALL GRADES</li>
+                        <li>cross linked sodium CMC</li>
+                        <li>fumed silica (aerosil)</li>
+                        <li>colloidal silicon dioxide</li>
+                        <li>sodium starch glycolate</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Specialty Chemicals</h3>
+                    <ul>
+                        <li>DMF</li>
+                        <li>DMSO</li>
+                        <li>NMP</li>
+                        <li>MEG</li>
+                        <li>Diethylene Glycol (DEG)</li>
+                        <li>Triethylene Glycol (TEG)</li>
+                        <li>Propylene Glycol (PG)</li>
+                        <li>Polyethylene Glycol (PEG)</li>
+                        <li>Acetone</li>
+                        <li>Hydrogen Peroxide</li>
+
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Sulphates</h3>
+                    <ul>
+                        <li>Sodium Sulphate</li>
+                        <li>Magnesium Sulphate</li>
+                        <li>Calcium Sulphate</li>
+                        <li>ferrous sulphate</li>
+                        <li>zinc sulphate</li>
+                        <li>copper sulphate</li>
+                        <li>manganese sulphate</li>
+                        <li>potassium sulphate</li>
+                        <li>chromium sulphate</li>
+                        <li>cobalt sulphate</li>
+                        <li> Other Sulphates available in IP and BP and USP grades </li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Chemical liquid Drums</h3>
+                    <ul>
+                        <li>Sorbitol</li>
+                        <li>
+                            Invert Sugar
+                        </li>
+                        <li>IPA (Isopropyl Alcohol)</li>
+                        <li>MDC</li>
+                        <li>Propylene Glycol</li>
+                        <li>Polysorbate -80</li>
+                        <li>Glycerince</li>
+                        <li>Light Liquid Paraffin</li>
+                        <li>2-Pyrrolidone</li>
+                        <li>N-Ethyl-2-Pyrrolidone (NEP)</li>
+                        <li>Dipropylene Glycol (DPG)</li>
+                        <li>Triacetin</li>
+                        <li>Benzyl Alcohol</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Flavours</h3>
+                    <ul>
+                        <li>Vanilla</li>
+                        <li>Lemon</li>
+                        <li>Lime</li>
+                        <li>Green Apple</li>
+                        <li>Apple</li>
+                        <li>Peach</li>
+                        <li>Grape</li>
+                        <li>Cherry</li>
+                        <li>Black Currant</li>
+                        <li>Watermelon</li>
+                        <li>Lychee</li>
+                        <li>Pomegranate</li>
+                        <li>Guava</li>
+                        <li>Mint</li>
+                        <li>Peppermint</li>
+                        <li>Spearmint</li>
+                        <li>Cola</li>
+                        <li>Butterscotch</li>
+                        <li>Coffee</li>
+                        <li>Elaichi (Cardamom)</li>
+                        <li>Kesar</li>
+                        <li>Honey</li>
+                        <li>Tutti Frutti</li>
+                        <li>Bubble Gum</li>
+                        <li>Coconut</li>
+                        <li>Anise</li>
+                        <li>Cinnamon</li>
+                        <li>Ginger</li>
+                        <li>Paan</li>
+                        <li>Masala</li>
+                        <li>Banana</li>
+                        <li>Strawberry</li>
+                        <li>chocolate</li>
+                        <li>mixed Fruit</li>
+                        <li>Mango</li>
+                        <li>Orange (Sweet)</li>
+                        <li>Raspberry</li>
+                        <li>Jeera</li>
+                        <li>Rose</li>
+                        <li>Pineapple</li>
+                        <li>Blueberry</li>
+                        <li>Other flavours</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Extracts</h3>
+                    <ul>
+                        <li>DGL Licorice Extract 3%</li>
+                        <li>Melissa Leaf Extract 10:1</li>
+                        <li>Vijaysar Extract (Pterocarpus Marsupiu) 5% / 10%</li>
+                        <li>Dhai Phool Extract (Woodfordia Fruiticosa) 5%</li>
+                        <li>Moringa Extract (Moringa olifera) 10% / 20%</li>
+                        <li>Vitex Agnus Extract 0.5%</li>
+                        <li>Dhania Extract (Coriandrum Sativum) 5%</li>
+                        <li>Motherwort Extract 10:1</li>
+                        <li>Vrikshamla Extract (Garcinia Cambogia) 50% / 60%</li>
+                        <li>Dong Quai Extract (Angelica Sinensis) 10:1</li>
+                        <li>Mucuna Extract (Mucuna pruriens) 5% / 10%</li>
+                        <li>Watermelon Seed Extract</li>
+                        <li>Draksha Extract (Vitis Vinifera) 20%</li>
+                        <li>Muira Puama Extract 10:1</li>
+                        <li>Wheat Grass Extract 10:1</li>
+                        <li>Echinacea Extract 10:1</li>
+                        <li>Mulberry Leaf Extract 1%</li>
+                        <li>White kidney beans extract 5% / 10% / 20%</li>
+                        <li>Elaichi Extract (Elettaria Cardamomum) 2%</li>
+                        <li>Mulberry tea</li>
+                        <li>Wild Rose Extract 10:1</li>
+                        <li>Elderberry Extract (Sambucus Nigara) 10:1</li>
+                        <li>Mulethi Extract (Glycyrrhiza glabra) 10% / 20% / 50%</li>
+                        <li>Wild Yam Extract 6%</li>
+                        <li>Ellagic Acid Pomegrante Extract 20%</li>
+                        <li>Mustard Seed Extract 10:1</li>
+                        <li>Wormwood Leaf Extract 10:1</li>
+                        <li>Erandmool Extract (Ricinus Communis) 1%</li>
+                        <li>Nagarmotha Extract (Cyperus rotundus) 10:1</li>
+                        <li>Yeast Extract 10:1</li>
+                        <li>Euphorbia Hirta Extract 10:1</li>
+                        <li>Nagkesar Extract (Mesua ferrea) 2.5%</li>
+                        <li>Yohimbe / Yohimbine Extract (Pausinystalia yohimbe) 10%</li>
+                        <li>Eyebright Leaves Extract 10:1</li>
+                        <li>Neem Extract (Azadirachta indica) 10:1</li>
+                        <li>Zanthoxylam Extract 10:1</li>
+                        <li>Fenugreek Extract (Trigonella foenum graecum) 20%</li>
+                        <li>Nirgundi Extract (Vitex negundo) 10:1</li>
+                        <li>Fever Few Extract (Tanacetum parthenium) 10:1</li>
+                        <li>Nisoth Extract (Operculina turpenthum) 10%</li>
+                        <li>Flaxseed Extract 10:1</li>
+                        <li>Noni Extract (Morinda citrifolia) 10:1 / 40%</li>
+                        <li>Foti Extract 10:1</li>
+                        <li>Olive Leaf Extract 20%</li>
+                        <li>Garlic Extract (Allium Sativum) 1%</li>
+                        <li>Onion Extract (Allium cepa) 10:1 / 5%</li>
+                        <li>Giant Knotweed 10:1</li>
+                        <li>Opuntia Ficus Indica Extract (Prickly Pear) 10:1</li>
+                        <li>Giloy Extract (Tinospora Cordifolia) 10:1</li>
+                        <li>Orange peel Extract (Citrus aurantium) 10:1</li>
+                        <li>Ginger Extract (Zingiber Officinale) 1% / 5%</li>
+                        <li>Panax Ginseng Extract - 20%</li>
+                        <li>Ginkgo Biloba Extract 10:1</li>
+                        <li>Papaya Extract (Carica papaya) 5% / 10% / 20%</li>
+                        <li>Butterbur Extract 10:1</li>
+                        <li>Kiwi Seed Extract 4:1 / 10:1</li>
+                        <li>Shikakai Extract (Acacia concinna) 10% / 20%</li>
+                        <li>Camu Camu Extract 10:1</li>
+                        <li>Korean Red Ginseng Extract 10%</li>
+                        <li>Shilajit Extract (Asphaltum punjabianum) 40%</li>
+                        <li>Capsicum Extract 10:1</li>
+                        <li>Kudzu Root Extract 40% / 98%</li>
+                        <li>Shirish Extract (Albizia lebbeck) 10%</li>
+                        <li>Caralluma Extract (Caralluma Adscendens) 10%</li>
+                        <li>Kulanjan Extract (Alpinia Galanga) 10%</li>
+                        <li>Shudh Kuchla Extract 10:1</li>
+                        <li>Carrot Extract (Daucus carota) 5%</li>
+                        <li>Kultha Extract (Dolichos Biflorus) 10:1</li>
+                        <li>Siberian Ginseng Extract 0.8%</li>
+                        <li>Cassia Occidentalis Extract 10:1</li>
+                        <li>Kutki Extract (Picrorhiza kurroa) 1% / 5%</li>
+                        <li>Slippery Elm Extract 10:1</li>
+                        <li>Cats Claw Extract 3%</li>
+                        <li>Laung Extract (Syzygium aromaticum) 1%</li>
+                        <li>Sonapatha Extract (Oroxylum indicum) 5% / 10%</li>
+                        <li>Catuaba Bark Extract 10:1</li>
+                        <li>Lemon Extract 10:1</li>
+                        <li>Spirulina Extract 65%</li>
+                        <li>Cayenne Pepper Extract 10:1</li>
+                        <li>Lemon Grass Extract 10:1</li>
+                        <li>St Johns Wort (Hypericum perforatum) 0.3%</li>
+                        <li>Cellery Seed Extract 10:1</li>
+                        <li>Lemon Peel Extract (Citrus limon) 10:1</li>
+                        <li>Stinging Nettle Extract (Urtica dioica) 10:1</li>
+                        <li>Chaga Mushroom Extract 20%</li>
+                        <li>Lingonberry Extract 10:1</li>
+                        <li>Tagar Extract (Valeriana officinalis) 10:1</li>
+                        <li>Chamomile Extract (Matricaria Chamomila) 3%</li>
+                        <li>Lodhra Extract (Symplocos racemosa) 10:1</li>
+                        <li>Talispatra Extract (Taxus baccata) 1%</li>
+                        <li>Chick Pea Extract</li>
+                        <li>Maca Root Extract 4:1 / 10:1</li>
+                        <li>Tart Cherry Extract 10:1</li>
+                        <li>Chicory Extract (Cichorium Intybus) 68%</li>
+                        <li>Magnolia Officinalis Extract 10:1</li>
+                        <li>Terminalia Bellirica Extract (Bibhitaki) 20%</li>
+                        <li>Chirayata Extract (Swertia Chirayita) 5%</li>
+                        <li>Maitake Mushroom (Grifola frondosa) 10:1</li>
+                        <li>Thai Black Ginger Extract</li>
+                        <li>Chitrakmool Extract (Plumbago Indica) 10%</li>
+                        <li>Makoi Extract (Solanum nigrum) 3%</li>
+                        <li>Thymus Extract 10:1</li>
+                        <li>Chop Chini Extract (Smilax China) 5%</li>
+                        <li>Malkangani Extract (Celastrus paniculatus) 3%</li>
+                        <li>Tongkat Ali Extract 100:1</li>
+                        <li>Damiana Extract (Turnera Diffusa) 10:1</li>
+                        <li>Mamejava Extract 10:1</li>
+                        <li>Trikatu Extract</li>
+                        <li>Dandelion Extract (Taraxacum Officinale) 10:1</li>
+                        <li>Mangifera Indica Extract 10:1</li>
+                        <li>Triphala Extract 20%</li>
+                        <li>Daru Haldi Extract (Berberis Aristata) 10%</li>
+                        <li>Mangosteen Extract 10%</li>
+                        <li>Tulsi Extract (Ocimum sanctum) 10:1</li>
+                        <li>Daru Haldi Extract (Berberis Aristata) 5%</li>
+                        <li>Manjistha Extract / Rubia Cordifolia 10:1</li>
+                        <li>Varun chaal Extract (Crataeva nurvula) 10% / 20%</li>
+                        <li>Datura Extract (Datura Stramonium) 2%</li>
+                        <li>Maquiberry (Aristotelia Chilensis) 10:1</li>
+                        <li>Vasaka Extract (Adhatoda vasica) 0.1% / 0.5%</li>
+                        <li>Deodar extract (Cedrus Deodara) 2%</li>
+                        <li>Marigold Extract (Tagetes erecta) 20%</li>
+                        <li>Viavidang Extract (Emblica ribe) 5% / 10%</li>
+                        <li>Devils Claw Extract (Harpagophytum) 10:1</li>
+                        <li>Marshmallow Extract / Althaea Officinalis 10:1</li>
+                        <li>Vidarikand Extract (Pueraria tuberosa) 5% / 10%</li>
+                        <li>Belpatra Extract (Aegle Marmelos) 10:1</li>
+                        <li>Jamun Extract (Syzygium cumini) 10:1</li>
+                        <li>Salix Alba Extract 10:1</li>
+                        <li>Berberine Extract 50%</li>
+                        <li>Jatamansi Extract (Nardostachys jatamansi) 4:1</li>
+                        <li>Salvia Officinalis Extract / Sage 10:1</li>
+                        <li>Beta Sitosterol Extract 50%</li>
+                        <li>Java Tea (Orthosiphon staminues) Extract 10:1</li>
+                        <li>Saptaparni Extract (Alstonia scholaris) 10:1</li>
+                        <li>Bhringraj Extract (Eclipta Alba) 1%</li>
+                        <li>Jivanti Extract (Leptadenia reticulata) 10:1</li>
+                        <li>Sarpgandha Extract (Rauvolfia serpentina) 4:1</li>
+                        <li>Bhumi Amla Extract (Phyllanthus Niuri) 10:1</li>
+                        <li>Juniperberry Extract 2%</li>
+                        <li>Sarpunkha (Tephrosia Purpurea) 10:1</li>
+                        <li>Bijora Bada Nimbu extract 10:1</li>
+                        <li>Kachnar Extract (Bauhinia variegata) 10%</li>
+                        <li>Saunf Extract (Foeniculum vulgare) 10:1</li>
+                        <li>Bilberry Extract 25%</li>
+                        <li>Kachnar Extract (Bauhinia variegata) 5%</li>
+                        <li>Saw Palmetto Extract (Serenoa repens) 55%</li>
+                        <li>Bitter Apricot Kernel Extract 10:1</li>
+                        <li>Kacip Fatimah Leaf Extract 10:1</li>
+                        <li>Scara Sagrada Bark Extract (Frangula purshiana) 10:1</li>
+                        <li>Black Berry Extract 10:1</li>
+                        <li>Kala Jeera (Bunium Bulbocastanum) 10:1</li>
+                        <li>Scutellaria Bicalensis (Baikal) 10:1</li>
+                        <li>Black Cohosh Extract 10:1</li>
+                        <li>Kali Mirch Extract (Piper nigrum) 5%</li>
+                        <li>Sea-buckthorn Extract (Hippophae rhamnoides) 10:1</li>
+                        <li>Black Cumin Extract 4:1</li>
+                        <li>Kalmegh Extract (Andrographis paniculata) 5% / 50%</li>
+                        <li>Seabuckthorn Pulp 10:1</li>
+                        <li>Black Tea Extract 30%</li>
+                        <li>Kalonji Extract (Nigella sativa) 3%</li>
+                        <li>Senna Extract (Cassia angustifolia) 20% / 40% / 60%</li>
+                        <li>Black Walnut Extract 10:1</li>
+                        <li>Kantkari Extract (Solanum xanthocarpum) 10:1</li>
+                        <li>Sesbania Grandiflora Extract 10:1</li>
+                        <li>Blue Berry Extract 10:1</li>
+                        <li>Karela Extract (Momordica charantia) 10:1</li>
+                        <li>Shaileya Extract (Parmelia perlata)</li>
+                        <li>Boswellia Extract (ALFAPIN)</li>
+                        <li>Karkatshringi Extract (Pistacia Integerrima) 10:1</li>
+                        <li>Shallaki Extract (Boswellia serrata) 30% / 65% / 70%</li>
+                        <li>Brahmi Extract (Bacopa Monnieri) 10:1 / 20% / 40%</li>
+                        <li>Kava Kava Extract 10:1</li>
+                        <li>Shankpushpi Extract (Convolvulus prostratus) 2% / 5%</li>
+                        <li>Broccoli Extract 10:1</li>
+                        <li>Kelp Extract 10:1</li>
+                        <li>Shatavari Extract (Asparagus racemosus) 10:1</li>
+                        <li>Burdock Root Extract 10:1</li>
+                        <li>Khellin Extract 10:1</li>
+                        <li>Shiitake Mushroom Extract 10:1</li>
+                        <li>Apple Cider Vinegar</li>
+                        <li>Griffonia Seed Extract (5-HTP) 99%</li>
+                        <li>Pushkarmool Extract (Inula racemosa) 10% / 20%</li>
+                        <li>Areca Catechu Extract (Puga) 10:1</li>
+                        <li>Guarana Seed Extract (Paullinia cupana) 10%</li>
+                        <li>Pygeum Africanum Extract 10:1</li>
+                        <li>Arjuna Extract (Terminalia arjuna) 10%</li>
+                        <li>Guarana Seed Extract 22%</li>
+                        <li>Quercetin 95%</li>
+                        <li>Arlu Extract (Ailanthus Excelsa) 10:1</li>
+                        <li>Guava Extract (Psidium Guajava) 10:1</li>
+                        <li>Rasna Extract (Alpinia calcarata) 5:1</li>
+                        <li>Artemisa Extract 10:1</li>
+                        <li>Gudmar Extract (Gymnema sylvestre) 25% / 75%</li>
+                        <li>Red Clover Extract 10%</li>
+                        <li>Artichoke Extract (Cynara Scolymus) 10:1</li>
+                        <li>Guggul Extract (Commiphora mukul) 5% / 10% / 25%</li>
+                        <li>Red Raspberry Extract 10%</li>
+                        <li>Ashoka Extract (Saraca Indica) 10:1</li>
+                        <li>Gulab Phool Extract (Rosa rubiginosa) 10%</li>
+                        <li>Red Spinach Extract 10:1</li>
+                        <li>Ashwagandha Extract (Withania somnifera) 2.5% / 5%</li>
+                        <li>Gular bark Extract (Ficus racemosa) 10%</li>
+                        <li>Red Wine Extract 10:1</li>
+                        <li>Astercantha Longifolia Extract (Kokilasha) 10:1</li>
+                        <li>Hawthorn Berry Extract 10:1 / 5%</li>
+                        <li>Red Yeast Rice Extract 10:1</li>
+                        <li>Astragalus Extract 10:1</li>
+                        <li>Hesperidin Extract 90%</li>
+                        <li>Reeta Extract (Sapindus Mukorossi) 10:1</li>
+                        <li>Atus Extract (Aconitum Heterophyllum) 1%</li>
+                        <li>Hibiscus Extract (Gudhal) 10:1</li>
+                        <li>Reishi Mushroom Extract 20% / 40% / 60%</li>
+                        <li>Avena Sativa Extract (Oat Straw Extract) 10:1</li>
+                        <li>Hops Extract (Humulus Lupulus) 10:1</li>
+                        <li>Rhodiola Rosea Extract 10:1</li>
+                        <li>Avocado Soybean extract 30%</li>
+                        <li>Horny Goat weed Extract 10% / 20%</li>
+                        <li>Rhubarb Root Extract 10:1</li>
+                        <li>Babool Extract (Acacia arabica) 10:1</li>
+                        <li>Horse Chest Nut Extract 20%</li>
+                        <li>Rose Petals 10:1</li>
+                        <li>Baheda Extract (Terminalia Bellirica) 30%</li>
+                        <li>Horsetail Extract 22%</li>
+                        <li>Rosehip Extract 10% / 20%</li>
+                        <li>Bala Extract (Sida Cardifolia) 10%</li>
+                        <li>Huperzia Serrata Extract 1%</li>
+                        <li>Rosemary Extract (Salvia rosmarinus) 20% / 50%</li>
+                        <li>Bamboo Extract (Bambusa Vulgaris) 10:1</li>
+                        <li>Ilex Paraguariensis Leaf Extract 10:1</li>
+                        <li>Saccharum Officinalis Extract 10:1</li>
+                        <li>Banaba Extract (Lagerstroemia speciosa) 1%</li>
+                        <li>Indian Bay Leaf (Cinnamomum tamala)</li>
+                        <li>Sadabahar Extract (Catharanthus roseus) 2%</li>
+                        <li>Barley Grass Extract (Hordeum Vulgare) 10:1</li>
+                        <li>Isharmool Extract (Aristolochia indica) 5%</li>
+                        <li>Safed Musli Extract (Chlorophytum borivilianum) 20% / 40%</li>
+                        <li>Bear Berry Extract 10:1</li>
+                        <li>Ivy Leaf Extract (Hedera Helix) 10:1 / 5:1</li>
+                        <li>Safed Musli Extract (Chlorophytum borivilianum) 40%</li>
+                        <li>Beet Root Extract 10:1</li>
+                        <li>Jaiphal Extract (Myristica fragrans) 4:1</li>
+                        <li>Sahadevi Extract (Vernonia cinerea)</li>
+                        <li>Acacia Catechu (Khadira) Extract 10:1</li>
+                        <li>Ginseng Extract 5% / 10% / 20%</li>
+                        <li>Passion Flower Extract 10:1 / 5%</li>
+                        <li>Acai Berry Extract 10:1 / 4:1</li>
+                        <li>Glucomanan Extract (Konjac) 95%</li>
+                        <li>Pea Protein Isolate Extract 90%</li>
+                        <li>Acerola Extract 10:1</li>
+                        <li>Gmelina Arborea (Gambhari) Extract 10:1</li>
+                        <li>Peach Extract 10:1</li>
+                        <li>Acorus Calamus Extract 10:1</li>
+                        <li>Gojiberry Extract 20% / 40%</li>
+                        <li>Pepper Mint Extract 10:1</li>
+                        <li>African Mango Extract (Irvingia Gabonensis)</li>
+                        <li>Gojihva Extract 10:1 (Onosma bracteatum)</li>
+                        <li>Pine Bark Extract (Pinus maritima) 95%</li>
+                        <li>Ajmoda Extract (Apium graveolens) 10:1</li>
+                        <li>Gokhru Extract (Tribulus terresteris) 20% / 40%</li>
+                        <li>Piperine Extract (Piper Nigrum) 95%</li>
+                        <li>Ajwain Extract (Trachyspermum ammi) 10:1</li>
+                        <li>Goldenseal Extract (Hydrastis canadensis) 10:1</li>
+                        <li>Pippali Extract (Piper longum) 10:1</li>
+                        <li>Ajwain Extract (Trachyspermum ammi) 5%</li>
+                        <li>Gorakhmundi Extract (Sphaeranthus Indicus) 10:1</li>
+                        <li>Pitpapda Extract (Fumaria indica) 3%</li>
+                        <li>Akarkara Extract (Anacyclus pyrethrum) 10:1 / 4:1</li>
+                        <li>Gotu Kola Extract (Centella Asiatica) 10% / 20%</li>
+                        <li>Plash Phool Extract (Butea monosperma) 15%</li>
+                        <li>Alfa Alfa Extract (Medicago Sativa) 10:1</li>
+                        <li>Grape Fruit Extract 45%</li>
+                        <li>Polypodium Leucotomus Extract (Rockcap Fern) 10:1</li>
+                        <li>Aloe Vera 100x Extract (Aloe Barbadensis)</li>
+                        <li>Grape Leaf Extract 1.5%</li>
+                        <li>Pomegranate Extract (Punica Granatum) 10:1 / 40%</li>
+                        <li>Amaltas Extract (Cassia Fistula) 20%</li>
+                        <li>Grape seed Extract (Vitis Vinfera) 95%</li>
+                        <li>Primula Veris Extract (Cowslip) 10:1</li>
+                        <li>American Ginseng Extract 10%</li>
+                        <li>Graviola Extract 10:1</li>
+                        <li>Propolis Extract 10%</li>
+                        <li>Amla Extract (Emblica Officinalis) 20% / 30% / 40%</li>
+                        <li>Green Coffee Extract (Coffea arabica) 40% / 50%</li>
+                        <li>Prunus Domestica Extract 10:1</li>
+                        <li>Anantmool Extract (Tylophora Indica) 10%</li>
+                        <li>Green Pea Extract (Pisum Sativum) 10:1</li>
+                        <li>Pudhina Extract (Mentha spicata) 1%</li>
+                        <li>Apamarg Extract (Achyranthes Aspera) 10:1</li>
+                        <li>Green Tea (Camellia sinensis) 50% / 90%</li>
+                        <li>Punarnava Extract (Boerhavia diffusa) 1%</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>PET, HDPE, LDPE, PP, PVC Bottles Categories & Types</h3>
+                    <ul>
+                        <li>PET (Polyethylene Terephthalate) Bottles</li>
+                        <li>HDPE (High-Density Polyethylene) Bottles</li>
+                        <li>LDPE (Low-Density Polyethylene) Bottles</li>
+                        <li>PP (Polypropylene) Bottles</li>
+                        <li>PVC (Polyvinyl Chloride) Bottles</li>
+
+                        <li>Sizes: 10ml,15ml, 30 ml,50ml, 60ml,100ml,150ml,170ml, 200ml,300ml, 500ml,750ml, 1L</li>
+                        <li>Styles: Clear, Amber, Wide-mouth</li>
+                        <li>Clear PET Bottles</li>
+                        <li>Amber PET Bottles</li>
+                        <li>Blue PET Bottles</li>
+                        <li>Green PET Bottles</li>
+                        <li>White Opaque PET Bottles</li>
+                        <li>Black PET Bottles</li>
+                        <li>Natural Transparent PET Bottles</li>
+
+                        <li>Wide-Mouth PET Bottles</li>
+                        <li>Narrow-Neck PET Bottles</li>
+                        <li>Round PET Bottles</li>
+                        <li>Square PET Bottles</li>
+                        <li>Oval PET Bottles</li>
+                        <li>Boston Round PET Bottles</li>
+                        <li>Packer PET Bottles</li>
+
+                        <li>Spray PET Bottles</li>
+                        <li>Fine Mist Spray Bottles</li>
+                        <li>Trigger Spray Bottles</li>
+                        <li>Nasal Spray Bottles</li>
+                        <li>Oral Spray Bottles</li>
+                        <li>Throat Spray Bottles</li>
+                        <li>Atomizer Spray Bottles</li>
+
+                        <li>Lotion Pump Bottles</li>
+                        <li>Foaming Pump Bottles</li>
+                        <li>Dispenser Pump Bottles</li>
+
+                        <li>Dropper Bottles</li>
+                        <li>Eye Drop Bottles</li>
+                        <li>E-Liquid Bottles</li>
+                        <li>Child-Resistant PET Bottles</li>
+                        <li>Tamper-Evident PET Bottles</li>
+                        <li>Graduated PET Bottles</li>
+                        <li>Measuring-Cap PET Bottles</li>
+                        <li>Applications: Liquid medicines, Nutraceuticals, Chemicals</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Caps Categories</h3>
+                    <ul>
+                        <li>Screw Caps</li>
+                        <li>Flip-top Caps</li>
+                        <li>Child-resistant Caps</li>
+                        <li>Tamper-evident Caps</li>
+                        <li>Colors: White</li>
+                        <li>Colors: Black</li>
+                        <li>Colors: Red</li>
+                        <li>Colors: Blue</li>
+                        <li>Colors: Green</li>
+                        <li>Colors: Yellow</li>
+                        <li>Colors: Orange</li>
+                        <li>Colors: Silver</li>
+                        <li>Colors: Gold</li>
+                        <li>Colors: Transparent (Natural)</li>
+                        <li>Colors: Custom Pantone Colors</li>
+
+                        <li>Sizes: 18 mm</li>
+                        <li>Sizes: 20 mm</li>
+                        <li>Sizes: 22 mm</li>
+                        <li>Sizes: 24 mm</li>
+                        <li>Sizes: 25 mm</li>
+                        <li>Sizes: 28 mm</li>
+                        <li>Sizes: 30 mm</li>
+                        <li>Sizes: 33 mm</li>
+                        <li>Sizes: 38 mm</li>
+                        <li>Sizes: 45 mm</li>
+                        <li>Sizes: 53 mm</li>
+                        <li>Sizes: 63 mm</li>
+                        <li>Sizes: 70 mm</li>
+                        <li>Sizes: 83 mm</li>
+                        <li>Sizes: Custom Sizes Available</li>
+
+                        <li>Finish: Glossy</li>
+                        <li>Finish: Matte</li>
+                        <li>Finish: Ribbed Surface</li>
+                        <li>Finish: Smooth Surface</li>
+                        <li>Finish: Metalized Finish</li>
+                        <li>Finish: Embossed Logo Caps</li>
+                        <li>Finish: Printed Caps</li>
+
+                        <li>PP (Polypropylene) Caps</li>
+                        <li>HDPE (High-Density Polyethylene) Caps</li>
+                        <li>LDPE (Low-Density Polyethylene) Caps</li>
+                        <li>PET (Polyethylene Terephthalate) Caps</li>
+                        <li>Aluminum ROPP Caps</li>
+                        <li>Aluminum Pilfer-Proof Caps</li>
+                        <li>Metal Screw Caps</li>
+                        <li>CRC (Child-Resistant Closure) Caps</li>
+                        <li>Induction-Seal Caps</li>
+                        <li>Tamper-Evident Caps</li>
+                        <li>Foam-Lined Caps</li>
+                        <li>Wad-Lined Caps</li>
+                        <li>EPE-Lined Caps</li>
+                        <li>Heat-Seal Caps</li>
+                        <li>Custom Molded Plastic Caps</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Preservatives</h3>
+                    <ul>
+                        <li>Methyl Paraben Sodium (MPS)</li>
+                        <li>Propyl Paraben Sodium</li>
+                        <li>Sodium Benzoate</li>
+                        <li>Bronopol</li>
+                        <li>Di-sodium EDTA (2Na-EDTA)</li>
+                        <li>paraben free preservatives</li>
+                        <li>perfume free </li>
+                        <li>Ethyl Paraben</li>
+                        <li>Butyl Paraben</li>
+                        <li>Sorbic Acid</li>
+                        <li>Potassium Sorbate</li>
+                        <li>Sodium dehydroacetate</li>
+                        <li>potassium sorbate</li>
+                        <li>Sorbic Acid</li>
+                        <li>Calcium Propionate</li>
+                        <li>Sodium Propionate</li>
+                        <li>Phenoxyethanol</li>
+                        <li>Caprylyl Glycol</li>
+                        <li>Hexylene Glycol</li>
+                        <li>Benzalkonium Chloride</li>
+                        <li>Chlorhexidine Gluconate</li>
+                        <li>Piroctone Olamine</li>
+                        <li>Salicylic Acid</li>
+                        <li>Thymol</li>
+                        <li>Lactic Acid</li>
+                        <li> Citric Acid</li>
+                        <li>Formic Acid</li>
+                        <li>Ascorbic Acid</li>
+
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Acids and Pellets </h3>
+                    <ul>
+                        <li>Sulphuric Acid</li>
+                        <li>Hydrochloric Acid</li>
+                        <li>Acetic Acid</li>
+                        <li>Citric Acid</li>
+                        <li>Lactic Acid</li>
+                        <li>Other acids available on request</li>
+                        <li>Ambroxol HCl SR Coated Pellets</li>
+                            <li>Ascorbic Acid SR Pellets</li>
+                            <li>Aspirin EC Pellets</li>
+                            <li>Aspirin DR Pellets</li>
+                            <li>Atenolol Pellets</li>
+                            <li>Budesonide CR Pellets</li>
+                            <li>Caffeine Pellets</li>
+                        <li>Carbamazepine SR Pellets</li>
+                        <li>Chlorpheniramine Maleate Pellets</li>
+                        <li>Clopidogrel Bisulphate Pellets</li>
+                        <li>Cyanocobalamin Pellets</li>
+                        <li>Dabigatran Etexilate Mesylate IR Pellets</li>
+                        <li>Diclofenac Sodium SR Pellets</li>
+                        <li>Diltiazem HCl SR Pellets</li>
+                        <li>Dipyridamole ER Coated Pellets</li>
+                        <li>Domperidone SR Pellets</li>
+                        <li>Donepezil IR Pellets</li>
+                        <li>Doxycycline HCl Pellets</li>
+                        <li>Duloxetine HCl DR Pellets</li>
+                        <li>Duloxetine Pellets</li>
+                        <li>Duloxetine SR Pellets</li>
+                        <li>Dutasteride IR Pellets</li>
+                        <li>Esomeprazole EC Pellets + Domperidone SR Pellets</li>
+                        <li>Esomeprazole Mg Pellets</li>
+                        <li>Fenofibrate SR Pellets</li>
+                        <li>Ferrous Sulphate SR Pellets</li>
+                        <li>Fluconazole Pellets</li>
+                        <li>Fluoxetine HCl SR Pellets</li>
+                        <li>Flurbiprofen SR Pellets</li>
+                        <li>Folic Acid Pellets</li>
+                        <li>Indomethacin SR Pellets</li>
+                        <li>Isotretinoin Pellets</li>
+                        <li>Itopride HCl SR Coated Pellets</li>
+                        <li>Itraconazole IR Pellets</li>
+                        <li>Itraconazole Pellets</li>
+                        <li>Ketoprofen SR Pellets</li>
+                        <li>Lactic Acid Bacillus Pellets</li>
+                        <li>Lansoprazole DR Pellets</li>
+                        <li>Levocetirizine Di HCl SR Pellets</li>
+                        <li>Mebeverine HCl SR Pellets</li>
+                        <li>Memantine HCl ER Pellets</li>
+                        <li>Mesalamine SR Pellets</li>
+                        <li>Metformin HCl Pellets</li>
+                        <li>Metoprolol Succinate SR Pellets</li>
+                        <li>Nicardipine HCl Pellets</li>
+                        <li>Nifedipine SR Pellets</li>
+                        <li>Omeprazole DR Pellets</li>
+                        <li>Orlistat IR Pellets</li>
+                        <li>Piroxicam Pellets</li>
+                        <li>Propranolol HCl SR Coated Pellets</li>
+                        <li>Rabeprazole DR Pellets</li>
+                        <li>Rabeprazole Sodium EC Pellets</li>
+                        <li>Rabeprazole Sodium EC Pellets + Domperidone SR Pellets</li>
+                        <li>Rabeprazole Sodium Pellets</li>
+                        <li>Salbutamol SR Pellets</li>
+                        <li>Tamsulosin HCl SR Pellets + Dutasteride Pellets</li>
+                        <li>Tamsulosin HCl CR Pellets</li>
+                        <li>Theophylline SR Pellets</li>
+                        <li>Venlafaxine HCl SR Pellets</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Colours</h3>
+                    <ul>
+                        <li>Allura Red</li>
+                        <li>Betacarotene</li>
+                        <li>Brilliant Blue FCF</li>
+                        <li>Brown HT</li>
+                        <li>Black PN</li>
+                        <li>Carmoisine</li>
+                        <li>Erythrosine</li>
+                        <li>Iron Red Oxide</li>
+                        <li>Ponceau 4R</li>
+                        <li>Quinoline Yellow</li>
+                        <li>Sunset Yellow</li>
+                        <li>Tartrazine</li>
+                        <li>Titanium Dioxide</li>
+                        <li>caramel colour</li>
+                        <li>other colour available on demand</li>
+                    </ul>
+                    <div class="lake-colours-section">
+                        <h4>Lake Colours</h4>
+                        <ul>
+                            <li>Lake Allura Red</li>
+                            <li>Lake Amaranth</li>
+                            <li>Lake Brilliant Blue</li>
+                            <li>Lake Erythrosine</li>
+                            <li>Lake Indigo Carmine</li>
+                            <li>Lake Ponceau 4R</li>
+                            <li>Lake Sunset Yellow</li>
+                            <li>Lake Tartrazine</li>
+                            <li> other lakes available on demand</li>
+                            <li
+                                style="font-weight: 600; color: #ffd700; margin-top: 6px; border-top: 1px solid rgba(255, 215, 0, 0.15); padding-top: 6px;">
+                                All Natural & Synthetic Pigments</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Inks and Brushes</h3>
+                    <ul>
+                        <li>Printing Inks (Food-safe)</li>
+                        <li> example ink aid , roller cleaner, printing plate cleaner</li>
+                        <li>Industrial Coating Inks</li>
+                        <li>High-precision Brushes for cleaning machine dyes with care</li>
+                        <li>Bulk and Retail Packaging</li>
+                        <li>instacoat available in all </li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Emulsifiers And Oils</h3>
+                    <ul>
+                        <li>Polysorbates (e.g., Tween 80)</li>
+                        <li>Sorbitan Esters</li>
+                        <li>Lecithin (Soy / Sunflower)</li>
+                        <li>PEG-based Emulsifiers</li>
+                        <li>Eucalyptus Oil</li>
+                        <li>Pumpkin seed oil</li>
+                        <li>Seabuck,ghorn</li>
+                        <li>Camphor Oil </li>
+                        <li>Arnica Oil</li>
+                        <li>Lemongrass Oil </li>
+                        <li>Vanilla Oil </li>
+                        <li>Garlic Oil </li>
+                        <li>Almond Oil</li>
+                        <li>Sandalwood Oil </li>
+                        <li>MIWA { fat removing from oils}</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Fragrances</h3>
+                    <ul>
+                        <li>Natural essential oils (lavender, citrus, peppermint)</li>
+
+                        <li>Synthetic fragrance blends</li>
+                        <li>Flavor/fragrance oils (food-safe grades)</li>
+                        <li>Perfume bases and aroma compounds</li>
+                        <li>Custom fragrance development</li>
+                        <li>Lavender Fragrance</li>
+                        <li>Rose Fragrance</li>
+                        <li>Jasmine Fragrance</li>
+                        <li>Sandalwood Fragrance</li>
+                        <li>Musk Fragrance</li>
+                        <li>Oudh (Agarwood) Fragrance</li>
+                        <li>Citrus Fragrance</li>
+                        <li>Lemon Fragrance</li>
+                        <li>Orange Blossom Fragrance</li>
+                        <li>Bergamot Fragrance</li>
+                        <li>Vanilla Fragrance</li>
+                        <li>Amber Fragrance</li>
+                        <li>Patchouli Fragrance</li>
+                        <li>Vetiver Fragrance</li>
+                        <li>Cedarwood Fragrance</li>
+                        <li>Ylang-Ylang Fragrance</li>
+                        <li>Green Tea Fragrance</li>
+                        <li>Oceanic Fragrance</li>
+                        <li>Aquatic Fragrance</li>
+                        <li>White Floral Fragrance</li>
+                        <li>Fruity Fragrance</li>
+                        <li>Woody Fragrance</li>
+                        <li>Spicy Fragrance</li>
+                        <li>Oriental Fragrance</li>
+                        <li>Powdery Fragrance</li>
+                        <li>Fresh Linen Fragrance</li>
+                        <li>Tobacco Fragrance</li>
+                        <li>Leather Fragrance</li>
+                        <li>Coconut Fragrance</li>
+                        <li>Coffee Fragrance</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INDUSTRIES -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Industries We Serve</h2>
+
+            <div class="industries">
+                <div class="industry-box">Pharmaceutical Manufacturing</div>
+                <div class="industry-box">Nutraceutical Companies</div>
+                <div class="industry-box">Ayurvedic Manufacturers</div>
+                <div class="industry-box">Veterinary Products</div>
+                <div class="industry-box">Cosmetics & Personal Care</div>
+                <div class="industry-box">Food Industry</div>
+                <div class="industry-box">Pesticide Industries</div>
+                <div class="industry-box">Fertilizer Industries</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Why Choose Us</h2>
+
+            <div class="features">
+
+                <div class="feature">
+                    <h3>Quality Assurance</h3>
+                    <p>Products sourced from verified manufacturers.</p>
+                    <p style="margin-top:8px;">
+                        <img src="./assets/qa-badge.png" loading="lazy" decoding="async" alt="Quality Assurance badge"
+                            style="width:216px;height:auto;vertical-align:middle;border-radius:6px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 6px 18px rgba(2,6,23,0.35);">
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <h3>Regulatory Support</h3>
+                    <p>COA, MSDS, TDS and compliance documents available.</p>
+                    <p style="margin-top:8px;">
+                        <img src="./assets/regulator.png" loading="lazy" decoding="async" alt="Regulatory badge"
+                            style="width:184px;height:auto;vertical-align:middle;border-radius:6px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 6px 18px rgba(2,6,23,0.25);">
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <h3>Global Sourcing</h3>
+                    <p>Strong supplier network across multiple countries.</p>
+                    <p style="margin-top:8px;">
+                        <img src="./assets/global.png" loading="lazy" decoding="async" alt="Global sourcing"
+                            style="width:216px;height:auto;vertical-align:middle;border-radius:6px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 6px 18px rgba(2,6,23,0.25);">
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <h3>Reliable Logistics</h3>
+                    <p>Timely delivery and supply chain support.</p>
+                    <p style="margin-top:8px;">
+                        <img src="./assets/reliable.png" loading="lazy" decoding="async" alt="Reliable logistics"
+                            style="width:216px;height:auto;vertical-align:middle;border-radius:6px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 6px 18px rgba(2,6,23,0.25);">
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <h3>Competitive Pricing</h3>
+                    <p>Direct sourcing relationships enable us to offer the best market rates without compromising on
+                        quality.</p>
+                    <p style="margin-top:8px;">
+                        <img src="./assets/pricing.png" loading="lazy" decoding="async" alt="Competitive pricing"
+                            style="width:216px;height:auto;vertical-align:middle;border-radius:6px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 6px 18px rgba(2,6,23,0.25);">
+                    </p>
+                </div>
+                <div class="feature">
+                    <h3>Comprehensive Product Sourcing</h3>
+                    <p>70+ pharmaceutical raw materials including APIs, Excipients, and Solvents sourced from certified
+                        global suppliers.</p>
+                    <p style="margin-top:8px;">
+                        <img src="./assets/comprehensive%20sourcing.png" loading="lazy" decoding="async"
+                            alt="Comprehensive sourcing"
+                            style="width:216px;height:auto;vertical-align:middle;border-radius:6px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 6px 18px rgba(2,6,23,0.25);">
+                    </p>
+                </div>
+                <div class="feature">
+                    <h3>Technical & Commercial Support</h3>
+                    <p>24/7 expert support team ready to assist with product selection, technical queries, and order
+                        management.</p>
+                    <p style="margin-top:8px;">
+                        <img src="./assets/tech%20.png" loading="lazy" decoding="async" alt="Technical support"
+                            style="width:216px;height:auto;vertical-align:middle;border-radius:6px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 6px 18px rgba(2,6,23,0.25);">
+                    </p>
+                </div>
+                <div class="feature">
+                    <h3>Pan-India Distribution & On-Time Delivery</h3>
+                    <p>Extensive delivery coverage across all regions with same-day dispatch for stock items, real-time
+                        tracking, and committed delivery timelines.</p>
+                    <p style="margin-top:8px;">
+                        <img src="./assets/pan%20india.png" loading="lazy" decoding="async" alt="Pan-India distribution"
+                            style="width:216px;height:auto;vertical-align:middle;border-radius:6px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 6px 18px rgba(2,6,23,0.25);">
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Us & Location</h2>
+
+            <div class="about-grid">
+                <div class="card about-card">
+                    <h3>About Bhola Pharmaceuticals</h3>
+                    <p>
+                        Bhola Pharmaceuticals is a trusted supplier of pharmaceutical
+                        ingredients, excipients, APIs, nutraceutical materials and
+                        specialty chemicals. We partner with reputable manufacturers
+                        and follow GMP/ISO-aligned sourcing. Customers rely on us for
+                        consistent quality, full documentation (COA, MSDS, TDS) and
+                        timely deliveries.
+                    </p>
+                    <p>
+                        Trust & Quality: Our products are sourced from audited
+                        suppliers and we provide full regulatory support, batch
+                        traceability and certificate of analysis on request. We also
+                        coordinate third-party testing (HPLC/GC) when required.
+                    </p>
+
+                    <p>
+                        Location & Service Area: Our regional office and warehouse are
+                        based in Bathinda, Punjab. We serve all major markets across
+                        North India, including Jammu & Kashmir, Himachal Pradesh,
+                        Punjab, Haryana, Delhi NCR, Uttarakhand, Uttar Pradesh,
+                        Rajasthan and Chandigarh, with logistics support for nearby
+                        regions as well.
+                    </p>
+                </div>
+
+                <div id="location" class="map-container">
+                    <!-- Embed Google Maps centered on Bathinda -->
+                    <iframe src="https://www.google.com/maps?q=Bathinda,Punjab&z=13&output=embed" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade" title="PharmaTrade — Bathinda location"></iframe>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- COMPANY INTRO -->
+    <section id="company">
+        <div class="container">
+            <div class="company-grid">
+                <div class="card company-card">
+                    <h3
+                        style="text-align:center;margin:0 0 12px 0;color:var(--accent);font-size:2.4rem;font-weight:800;letter-spacing:0.6px">
+                        Follow Us</h3>
+                    <div class="company-logo">
+                        <img src="https://rukminim2.flixcart.com/image/80/80/ked56kw0-0/poster/l/v/3/medium-god020-lord-shiva-family-wall-poster-lord-shivaji-hd-original-imafv29auterbtpj.jpeg?q=90"
+                            alt="Bhola Pharmaceuticals logo">
+                        <div>
+                            <h3 style="margin:0">Bhola Pharmaceuticals</h3>
+                        </div>
+                    </div>
+                    <p style="margin-top:12px;color:#dff6ff;line-height:1.5">Your one-stop solution for pharmaceutical
+                        manufacturing needs. Leading supplier of APIs, Excipients, and Solvents based in Bathinda,
+                        punjab . Committed to quality, reliability, and customer satisfaction.</p>
+                    <div style="margin-top:14px" class="social-icons">
+                        <a href="#" title="LinkedIn" aria-label="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M4.98 3.5C4.98 4.88 3.86 6 2.48 6C1.1 6 0 4.88 0 3.5C0 2.12 1.12 1 2.5 1C3.88 1 4.98 2.12 4.98 3.5ZM0.5 8.5H4.5V24H0.5V8.5ZM8.5 8.5H12.1V10.2H12.2C12.9 9.08 14.62 7.9 16.95 7.9C21.5 7.9 22 10.9 22 15.2V24H18V15.9C18 13.8 17.56 11.9 15.1 11.9C12.64 11.9 12 13.6 12 15.7V24H8.5V8.5Z"
+                                    fill="currentColor" />
+                            </svg>
+                        </a>
+                        <a href="#" title="Instagram" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7 2H17C20.3 2 22 3.7 22 7V17C22 20.3 20.3 22 17 22H7C3.7 22 2 20.3 2 17V7C2 3.7 3.7 2 7 2ZM12 7.2C9.24 7.2 7.2 9.24 7.2 12C7.2 14.76 9.24 16.8 12 16.8C14.76 16.8 16.8 14.76 16.8 12C16.8 9.24 14.76 7.2 12 7.2ZM18.2 6.2C17.79 6.2 17.5 5.91 17.5 5.5C17.5 5.09 17.79 4.8 18.2 4.8C18.61 4.8 18.9 5.09 18.9 5.5C18.9 5.91 18.61 6.2 18.2 6.2Z"
+                                    fill="currentColor" />
+                            </svg>
+                        </a>
+                        <a href="#" title="Email" aria-label="Email">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z"
+                                    fill="currentColor" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+
+            <h2 class="section-title" style="color:white">
+                Request a Quote
+            </h2>
+
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <h3 style="color:#ffffff;margin-bottom:12px">Request a Demo</h3>
+                    <form id="quoteForm">
+
+                        <input type="text" placeholder="Your Name" required>
+
+                        <input type="email" placeholder="Your Email" required>
+
+                        <input type="text" placeholder="Product Required" required>
+
+                        <textarea rows="5" placeholder="Your Requirement" required></textarea>
+
+                        <button type="submit">
+                            Send Inquiry
+                        </button>
+
+                    </form>
+                </div>
+
+                <div class="card contact-info">
+                    <h3>Product Enquiry</h3>
+                    <p>
+                        Phone:
+                        <br>
+                        <a href="tel:9464540400">9464540400</a>
+                        <br>
+                        <a href="tel:9569752337">9569752337</a>
+                    </p>
+
+                    <p>
+                        Email (Sales & Quotes):
+                        <br>
+                        <a href="mailto:Bholapharmaceuticals@gmail.com">Bholapharmaceuticals@gmail.com</a>
+                    </p>
+
+                    <p style="margin-top:8px;font-size:0.95rem;color:#d7eefc">
+                        For fastest response, call during business hours or include
+                        product details in the form and we will contact you. We
+                        service all major markets across North India, including
+                        Jammu & Kashmir, Himachal Pradesh, Punjab, Haryana, Delhi
+                        NCR, Uttarakhand, Uttar Pradesh, Rajasthan and Chandigarh.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Bhola Pharmaceuticals. All Rights Reserved.
+    </footer>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', function () {
+            console.log('DOM loaded — quoteForm initialization running');
+
+            var form = document.getElementById('quoteForm');
+            if (!form) {
+                console.warn('quoteForm not found');
+                return;
+            }
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Show an inline success message instead of alert()
+                var success = document.getElementById('quoteSuccess');
+                if (!success) {
+                    success = document.createElement('div');
+                    success.id = 'quoteSuccess';
+                    success.style.marginTop = '12px';
+                    success.style.padding = '12px';
+                    success.style.background = '#e6ffed';
+                    success.style.color = '#065f46';
+                    success.style.borderRadius = '6px';
+                    success.style.fontWeight = '600';
+                    form.appendChild(success);
+                }
+                success.textContent = 'Thank you for your inquiry! Our team will contact you shortly.';
+
+                this.reset();
+            });
+        });
+        // Make product lists uniform with read-more where needed
+        document.addEventListener('DOMContentLoaded', function () {
+            var cards = document.querySelectorAll('.products .card');
+            var threshold = 160; // px
+
+            // create overlay container
+            var overlay = document.createElement('div');
+            overlay.className = 'card-overlay';
+            overlay.id = 'cardOverlay';
+            overlay.innerHTML = '<div class="overlay-card" role="dialog" aria-modal="true"><div style="display:flex;gap:10px;align-items:center;"><h3 style="margin:0;color:#fff;flex:1" id="overlayTitle"></h3><button class="overlay-close" aria-label="Close expanded view">Close</button></div><div class="overlay-content" style="margin-top:12px"></div></div>';
+            document.body.appendChild(overlay);
+
+            var overlayContent = overlay.querySelector('.overlay-content');
+            var overlayTitle = overlay.querySelector('#overlayTitle');
+            var overlayClose = overlay.querySelector('.overlay-close');
+
+            var lastFocusedElement = null;
+            function keydownHandler(e) {
+                if (!overlay.classList.contains('open')) return;
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closeOverlay();
+                    return;
+                }
+                if (e.key === 'Tab') {
+                    // focus trap inside overlay
+                    var focusable = overlay.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])');
+                    if (!focusable.length) return;
+                    var focusArr = Array.prototype.slice.call(focusable);
+                    var idx = focusArr.indexOf(document.activeElement);
+                    var forward = !e.shiftKey;
+                    if (idx === -1) {
+                        focusArr[0].focus();
+                        e.preventDefault();
+                        return;
+                    }
+                    var nextIdx = forward ? idx + 1 : idx - 1;
+                    if (nextIdx >= focusArr.length) nextIdx = 0;
+                    if (nextIdx < 0) nextIdx = focusArr.length - 1;
+                    focusArr[nextIdx].focus();
+                    e.preventDefault();
+                }
+            }
+
+            function openOverlay(card) {
+                lastFocusedElement = document.activeElement;
+                // copy card content
+                var title = card.querySelector('h3') ? card.querySelector('h3').textContent : '';
+                overlayTitle.textContent = title;
+                // clone the list/content for display
+                var clone = card.cloneNode(true);
+                // remove any read-more buttons inside clone
+                var insideBtn = clone.querySelectorAll('.read-more-btn');
+                insideBtn.forEach(function (b) { b.remove(); });
+                // ensure lists are fully visible inside overlay
+                var lists = clone.querySelectorAll('.card-list');
+                lists.forEach(function (l) { l.classList.remove('collapsed'); l.classList.add('expanded'); l.style.maxHeight = 'none'; l.style.overflow = 'visible'; });
+
+                // clear and append
+                overlayContent.innerHTML = '';
+                overlayContent.appendChild(clone);
+
+                // show overlay and blur products
+                overlay.classList.add('open');
+                document.querySelector('.products').classList.add('blurred');
+                document.body.style.overflow = 'hidden';
+                // focus management and keyboard handling
+                var focusable = overlay.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])');
+                var first = focusable.length ? focusable[0] : overlay.querySelector('.overlay-close');
+                if (first && first.focus) first.focus();
+                document.addEventListener('keydown', keydownHandler);
+            }
+
+            function closeOverlay() {
+                overlay.classList.remove('open');
+                document.querySelector('.products').classList.remove('blurred');
+                document.body.style.overflow = '';
+                // remove cloned nodes after transition
+                setTimeout(function () { overlayContent.innerHTML = ''; }, 320);
+                // restore focus and remove keyboard handler
+                document.removeEventListener('keydown', keydownHandler);
+                if (lastFocusedElement && lastFocusedElement.focus) lastFocusedElement.focus();
+            }
+
+            overlayClose.addEventListener('click', closeOverlay);
+            overlay.addEventListener('click', function (e) { if (e.target === overlay) closeOverlay(); });
+
+            cards.forEach(function (card) {
+                var ul = card.querySelector('ul');
+                if (!ul) return;
+                ul.classList.add('card-list');
+                var sh = ul.scrollHeight;
+                if (sh > threshold) {
+                    ul.classList.add('collapsed');
+                    var btn = document.createElement('button');
+                    btn.className = 'read-more-btn';
+                    btn.textContent = 'Read more';
+                    btn.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        openOverlay(card);
+                    });
+                    // ensure a footer container exists and append the button so it's aligned bottom-left
+                    var footer = card.querySelector('.card-footer');
+                    if (!footer) {
+                        footer = document.createElement('div');
+                        footer.className = 'card-footer';
+                        card.appendChild(footer);
+                    }
+                    footer.appendChild(btn);
+                }
+            });
+            // trigger entrance animations after a short delay
+            setTimeout(function () { document.documentElement.classList.add('animate-ready'); }, 120);
+        });
+    </script>
+
+</body>
+
+</html>
