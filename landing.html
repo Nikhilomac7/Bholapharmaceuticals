@@ -2414,15 +2414,39 @@
             <div class="contact-grid">
                 <div class="contact-form">
                     <h3 style="color:#ffffff;margin-bottom:12px">Request a Demo</h3>
-                    <form id="quoteForm">
+                    <form 
+                        id="quoteForm"
+                        action="https://formsubmit.co/avikalp233@gmail.com" 
+                        method="POST">
 
-                        <input type="text" placeholder="Your Name" required>
+                         <input type="hidden" name="_subject"
+                            value="New Inquiry From Bhola Pharmaceuticals Website">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
 
-                        <input type="email" placeholder="Your Email" required>
+                        <input 
+                            type="text"
+                            name="name"
+                            placeholder="Your Name" 
+                            required>
 
-                        <input type="text" placeholder="Product Required" required>
+                        <input 
+                            type="email"
+                            name="email"
+                            placeholder="Your Email"
+                            required>
 
-                        <textarea rows="5" placeholder="Your Requirement" required></textarea>
+                        <input 
+                            type="text"
+                            name="product"
+                            placeholder="Product Required"
+                            required>
+
+                        <textarea 
+                            name="requirement"
+                            rows="5" 
+                            placeholder="Your Requirement" 
+                            required></textarea>
 
                         <button type="submit">
                             Send Inquiry
@@ -2475,7 +2499,7 @@
             }
 
             form.addEventListener('submit', function (e) {
-                e.preventDefault();
+                //e.preventDefault();
 
                 // Show an inline success message instead of alert()
                 var success = document.getElementById('quoteSuccess');
