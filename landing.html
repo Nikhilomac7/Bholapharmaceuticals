@@ -2423,6 +2423,8 @@
                             value="New Inquiry From Bhola Pharmaceuticals Website">
                         <input type="hidden" name="_captcha" value="false">
                         <input type="hidden" name="_template" value="table">
+                        <!-- TODO : CHANGE THE REDIRECTION URL -->
+                        <input type="hidden" name="_next" value="https://google.com/">
 
                         <input 
                             type="text"
@@ -2516,7 +2518,7 @@
                 }
                 success.textContent = 'Thank you for your inquiry! Our team will contact you shortly.';
 
-                this.reset();
+                // this.reset();
             });
         });
         // Make product lists uniform with read-more where needed
