@@ -260,20 +260,6 @@
             padding-top: 64px
         }
 
-        @media(max-width:720px) {
-            .hero-inner {
-                grid-template-columns: 1fr
-            }
-
-            .site-nav {
-                display: none
-            }
-
-            .header-cta {
-                margin-left: auto
-            }
-        }
-
         /* Watermark graphic (lab test tubes / chemicals) */
         body::before {
             content: '';
@@ -843,20 +829,6 @@
             display: block;
         }
 
-        @media(max-width:900px) {
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .map-container {
-                height: auto
-            }
-
-            .map-container iframe {
-                height: 320px
-            }
-        }
-
         .contact-form {
             max-width: 600px;
             margin: auto;
@@ -910,10 +882,214 @@
             box-shadow: 0 8px 20px rgba(0, 200, 83, 0.08);
         }
 
-        /* Responsive */
-        @media(max-width:768px) {
+        /* ==========================================
+        RESPONSIVE DESIGN
+        ========================================== */
+
+        @media (max-width: 1024px) {
+
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .welcome-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                max-width: 100%;
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            body {
+                padding-top: 75px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            section {
+                padding: 50px 0;
+            }
+
+            .site-header .header-inner {
+                gap: 10px;
+                padding: 10px 0;
+            }
+
+            .logo-shiva {
+                width: 38px;
+                height: 38px;
+            }
+
+            .brand-top {
+                font-size: 0.95rem;
+            }
+
+            .brand-bottom {
+                font-size: 0.72rem;
+            }
+
+            .site-nav {
+                display: none;
+            }
+
+            .header-cta {
+                padding: 10px 14px;
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                padding: 60px 15px;
+                text-align: center;
+            }
+
             .hero h1 {
                 font-size: 2rem;
+                line-height: 1.25;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-image {
+                height: 220px;
+            }
+
+            .hero-ctas {
+                justify-content: center;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+                margin-bottom: 24px;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .industries {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                min-height: auto;
+                padding-bottom: 80px;
+            }
+
+            .card-footer {
+                position: relative;
+                left: 0;
+                bottom: 0;
+                margin-top: 16px;
+            }
+
+            .welcome-inner {
+                text-align: center;
+            }
+
+            .shiva-card img {
+                width: 180px;
+                height: 180px;
+            }
+
+            .contact-info {
+                padding: 20px;
+            }
+
+            .company-logo {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .overlay-card {
+                width: 96%;
+                padding: 16px;
+            }
+
+            .map-container iframe {
+                height: 300px;
+            }
+
+            body::before {
+                width: 180px;
+                height: 180px;
+                opacity: 0.03;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            body {
+                padding-top: 70px;
+            }
+
+            .hero {
+                padding: 40px 12px;
+            }
+
+            .hero h1 {
+                font-size: 1.65rem;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .btn {
+                font-size: 0.95rem;
+                padding: 12px;
+            }
+
+            .shiva-card img {
+                width: 150px;
+                height: 150px;
+            }
+
+            .hero-image {
+                height: 180px;
+            }
+
+            .overlay-card {
+                width: 98%;
+                padding: 12px;
             }
         }
 
